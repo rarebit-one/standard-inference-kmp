@@ -1,0 +1,81 @@
+name: Release
+
+# Publishes both modules (all targets: metadata, jvm, android) to GitHub Packages at
+# https://maven.pkg.github.com/rarebit-one/standard-inference-kmp when a `v*` tag is pushed.
+# Before publishing it (1) fails unless the tag equals v$VERSION_NAME from gradle.properties,
+# so a tag never pushes a different version (or 409s against an existing one), and (2) re-runs
+# the checks on the tagged commit.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions: {}  # granted per job below (least privilege)
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to GitHub Packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      # write also covers reading void-which-binds-client.
+      packages: write
+    env:
+      GITHUB_ACTOR: ${{ github.actor }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tag must equal VERSION_NAME
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(sed -n 's/^VERSION_NAME=//p' gradle.properties)"
+          test -n "$version" || { echo "::error::no VERSION_NAME in gradle.properties"; exit 1; }
+          case "$version" in *-SNAPSHOT) echo "::error::VERSION_NAME $version is a snapshot"; exit 1 ;; esac
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::tag $TAG does not match VERSION_NAME $version (expected v$version)"
+            exit 1
+          fi
+          echo "tag $TAG matches version $version"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require the Android SDK
+        run: |
+          test -n "${ANDROID_HOME:-}" || { echo "::error::ANDROID_HOME is not set; the android publication would be missing"; exit 1; }
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-disabled: true # release path: no Gradle cache restore (zizmor cache-poisoning)
+      - name: Check before publishing
+        run: ./gradlew --no-daemon --stacktrace check compileAndroidMain
+      - name: Publish
+        run: ./gradlew --no-daemon --stacktrace publishAllPublicationsToGitHubPackagesRepository
+
+  # The outcome goes to the run summary, so a failed release never goes silent.
+  summary:
+    permissions: {}
+    needs: publish
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Write release outcome to the run summary
+        env:
+          RESULT: ${{ needs.publish.result }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ "$RESULT" = "success" ]; then
+            echo "### Published \`${GITHUB_REPOSITORY}\` \`${TAG}\` to GitHub Packages" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Release failed (${RESULT}): \`${GITHUB_REPOSITORY}\` \`${TAG}\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Release ${TAG} finished with result ${RESULT}"
+          fi

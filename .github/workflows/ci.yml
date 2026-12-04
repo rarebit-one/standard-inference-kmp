@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  # :standard-inference-voidwhichbinds resolves void-which-binds-client from GitHub Packages,
+  # which needs a token with read access even for a public package.
+  packages: read
+
+jobs:
+  test:
+    # JVM tests, Android host tests, the Android library compile and the ABI check.
+    # ubuntu-latest ships an Android SDK at $ANDROID_HOME, which turns the android target on.
+    name: Gradle check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GITHUB_ACTOR: ${{ github.actor }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require the Android SDK
+        run: |
+          test -n "${ANDROID_HOME:-}" || { echo "::error::ANDROID_HOME is not set; the android target would be skipped"; exit 1; }
+          # Gradle downloads a missing platform only under accepted licences.
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      - name: Run Gradle check and compile the Android target
+        run: ./gradlew --no-daemon --stacktrace check compileAndroidMain
+      # A failed ABI check (or a first run with no dumps) leaves the regenerated api/ files in
+      # this artifact, so a machine without an Android SDK can commit them.
+      - name: Regenerate ABI dumps
+        if: failure()
+        run: ./gradlew --no-daemon updateKotlinAbi
+      - name: Upload ABI dumps
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: abi-dumps
+          path: '*/api/'
+          retention-days: 7
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: |
+            **/build/reports/tests/
+            **/build/test-results/
+          retention-days: 7
