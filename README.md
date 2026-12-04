@@ -10,7 +10,7 @@ no secrets: the app supplies a signer that reaches its own credential store.
 
 The wire contract is in [docs/contract.md](docs/contract.md) (v0.1, draft).
 
-Status: early scaffold, not yet published. Targets: JVM and Android (iOS later).
+Status: early, pre-1.0. Published to GitHub Packages. Targets: JVM and Android (iOS later).
 
 ## Modules
 
@@ -18,6 +18,38 @@ Status: early scaffold, not yet published. Targets: JVM and Android (iOS later).
 |---|---|
 | `standard-inference-client` | `InferenceClient`, the models, the errors and the `RequestSigner` seam. Needs only Ktor, kotlinx.coroutines and kotlinx.serialization from Maven Central. |
 | `standard-inference-voidwhichbinds` | `VoidWhichBindsSigner`, which signs requests with an enrolled Void-Which-Binds device credential. Depends on `one.rarebit.voidwhichbinds:void-which-binds-client` from GitHub Packages. |
+
+## Installing
+
+Both modules are published to GitHub Packages. GitHub Packages needs a token with
+`read:packages` even for public packages (in a workflow, the workflow token with
+`packages: read`).
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        google()
+        maven {
+            // rarebit-one/* also serves void-which-binds-client, which the signer module needs.
+            url = uri("https://maven.pkg.github.com/rarebit-one/*")
+            credentials {
+                username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GITHUB_ACTOR")
+                password = providers.gradleProperty("gpr.token").orNull ?: System.getenv("GITHUB_TOKEN")
+            }
+            content {
+                includeGroup("one.rarebit.standardinference")
+                includeGroup("one.rarebit.voidwhichbinds")
+            }
+        }
+    }
+}
+
+// build.gradle.kts (commonMain)
+implementation("one.rarebit.standardinference:standard-inference-client:0.1.0")
+implementation("one.rarebit.standardinference:standard-inference-voidwhichbinds:0.1.0") // optional
+```
 
 ## Usage
 
@@ -107,6 +139,21 @@ The Void-Which-Binds module resolves from GitHub Packages, which needs a token w
 `read:packages`: set `gpr.user`/`gpr.token` in `~/.gradle/gradle.properties`, or
 `GITHUB_ACTOR`/`GITHUB_TOKEN`. The Android target is configured only when an Android SDK is
 present (`ANDROID_HOME`, `ANDROID_SDK_ROOT` or `sdk.dir` in `local.properties`).
+
+The public API is checked against the dumps in each module's `api/` directory, but only when
+the Android target is configured, because the dump layout depends on the target set. After an
+intended API change, run `./gradlew updateKotlinAbi` with an SDK and commit the result.
+Without an SDK, push the change: the failed CI run uploads the regenerated dumps as the
+`abi-dumps` artifact.
+
+## Releasing
+
+1. In a pull request, set `VERSION_NAME` in `gradle.properties` to the new version and merge it.
+2. Tag the merge commit and push the tag: `git tag -s v0.1.0 && git push origin v0.1.0`.
+
+The `Release` workflow checks that the tag equals `v$VERSION_NAME`, re-runs the checks, then
+publishes every target of both modules to GitHub Packages. A version can be published only
+once.
 
 ## Licence
 

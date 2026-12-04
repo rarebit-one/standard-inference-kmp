@@ -9,7 +9,12 @@ use the example names in `docs/contract.md` (alex, sam, gpu-a, text-small …).
 - Work in a linked worktree (`git worktree add .worktrees/<slug> -b <branch> origin/main`), never in the main checkout.
 - Commits are signed. Changes go through pull requests.
 - Run `./gradlew jvmTest` before pushing (the Void-Which-Binds module needs GitHub Packages
-  credentials; see README). Android compiles only where an SDK is installed.
+  credentials; see README). Android compiles only where an SDK is installed; CI
+  (`.github/workflows/ci.yml`) runs `check` and the Android compile with one.
+- Public API changes need new ABI dumps (`api/`): `./gradlew updateKotlinAbi` with an SDK, or
+  the `abi-dumps` artifact of the failed CI run.
+- Releases: bump `VERSION_NAME`, merge, push a `v<version>` tag; `release.yml` publishes to
+  GitHub Packages. Pin every third-party action to a full commit SHA with the tag in a comment.
 
 ## Layout
 
