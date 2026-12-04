@@ -21,15 +21,14 @@ import kotlin.coroutines.EmptyCoroutineContext
  * - **org path** ([org] set): the org, roster and person ops from [OrgRequest];
  * - **sovereign path** ([org] null): the person ops from [membershipOps], when there are any.
  *
- * A delegate (an automation acting for a person) also passes [delegation], which adds the
- * person's grant and a fresh proof that this delegate holds the granted key.
+ * A delegate (an automation or bot acting for a person) uses [VoidWhichBindsDelegateSigner]
+ * instead: the router refuses a request that carries both a device credential and a delegation.
+ *
+ * The possession proof binds the cert and a short time window, not the request itself; that is
+ * how Void-Which-Binds works, and the contract (§2) relies on TLS for the rest.
  *
  * The signer keeps no secrets of its own: keys stay in the app's keystore behind
  * [DeviceCredential] and [Ed25519Signer].
- *
- * **Not covered yet.** The contract (§2) asks for a proof bound to the method, path and body
- * hash. Void-Which-Binds' possession proof binds only the cert and a time window, so the
- * request itself is not signed. See the contract notes in `docs/contract.md`.
  *
  * @param signingContext where proofs are minted. Minting may block on a hardware keystore or a
  *   user-presence prompt, so pass a dispatcher suited to blocking work (for example
@@ -39,7 +38,6 @@ public class VoidWhichBindsSigner(
     private val credential: DeviceCredential,
     private val org: OrgRequest? = null,
     private val membershipOps: () -> List<String> = { emptyList() },
-    private val delegation: DelegationPresenter? = null,
     private val signingContext: CoroutineContext = EmptyCoroutineContext,
 ) : RequestSigner {
 
@@ -52,7 +50,6 @@ public class VoidWhichBindsSigner(
             val ops = DeviceCredential.membershipHeaderValue(membershipOps())
             if (ops.isNotEmpty()) headers[DeviceCredential.MEMBERSHIP_HEADER] = ops
         }
-        delegation?.let { headers.putAll(it.headers(request.origin)) }
         headers
     }
 
@@ -60,6 +57,35 @@ public class VoidWhichBindsSigner(
         credential.refresh()
         true
     }
+}
+
+/**
+ * A [RequestSigner] for a delegate acting for a person (for example a chat bot or an automation).
+ *
+ * Every request carries the person's delegation and a fresh proof that this delegate holds the
+ * delegated key, plus the person's membership ops from [membershipOps] when there are any. It
+ * deliberately sends no `Authorization: Device` header: the router refuses a device credential
+ * and a delegation together. The delegation must be minted with the router's scope
+ * (`inference:use`) on a nonce from `POST /v1/delegation/nonce`.
+ *
+ * @param signingContext where proofs are minted; see [VoidWhichBindsSigner].
+ */
+public class VoidWhichBindsDelegateSigner(
+    private val delegation: DelegationPresenter,
+    private val membershipOps: () -> List<String> = { emptyList() },
+    private val signingContext: CoroutineContext = EmptyCoroutineContext,
+) : RequestSigner {
+
+    override suspend fun sign(request: SigningRequest): Map<String, String> = withContext(signingContext) {
+        val headers = LinkedHashMap<String, String>()
+        headers.putAll(delegation.headers(request.origin))
+        val ops = DeviceCredential.membershipHeaderValue(membershipOps())
+        if (ops.isNotEmpty()) headers[DeviceCredential.MEMBERSHIP_HEADER] = ops
+        headers
+    }
+
+    /** A delegation cannot be refreshed here; the person has to issue a new one. */
+    override suspend fun onUnauthenticated(): Boolean = false
 }
 
 /**
