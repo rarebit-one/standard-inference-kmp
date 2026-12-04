@@ -110,4 +110,4 @@ present (`ANDROID_HOME`, `ANDROID_SDK_ROOT` or `sdk.dir` in `local.properties`).
 
 ## Licence
 
-Not yet chosen.
+Apache License 2.0. See [LICENSE](LICENSE).
