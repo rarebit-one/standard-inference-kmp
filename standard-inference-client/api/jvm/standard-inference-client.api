@@ -1,0 +1,849 @@
+public final class one/rarebit/standardinference/CancelResult : java/lang/Enum {
+	public static final field CANCELLED Lone/rarebit/standardinference/CancelResult;
+	public static final field CANCEL_REQUESTED Lone/rarebit/standardinference/CancelResult;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lone/rarebit/standardinference/CancelResult;
+	public static fun values ()[Lone/rarebit/standardinference/CancelResult;
+}
+
+public abstract class one/rarebit/standardinference/ChatEvent {
+}
+
+public final class one/rarebit/standardinference/ChatEvent$Delta : one/rarebit/standardinference/ChatEvent {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Lone/rarebit/standardinference/ChatEvent$Delta;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ChatEvent$Delta;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lone/rarebit/standardinference/ChatEvent$Delta;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getFinishReason ()Ljava/lang/String;
+	public final fun getIndex ()I
+	public final fun getRaw ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getRole ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/ChatEvent$Done : one/rarebit/standardinference/ChatEvent {
+	public static final field INSTANCE Lone/rarebit/standardinference/ChatEvent$Done;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/ChatEvent$Started : one/rarebit/standardinference/ChatEvent {
+	public fun <init> (Lone/rarebit/standardinference/ServedBy;Ljava/lang/String;)V
+	public final fun component1 ()Lone/rarebit/standardinference/ServedBy;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lone/rarebit/standardinference/ServedBy;Ljava/lang/String;)Lone/rarebit/standardinference/ChatEvent$Started;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ChatEvent$Started;Lone/rarebit/standardinference/ServedBy;Ljava/lang/String;ILjava/lang/Object;)Lone/rarebit/standardinference/ChatEvent$Started;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRequestId ()Ljava/lang/String;
+	public final fun getServedBy ()Lone/rarebit/standardinference/ServedBy;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/ChatEvent$Usage : one/rarebit/standardinference/ChatEvent {
+	public fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;)V
+	public final fun component1 ()Ljava/lang/Integer;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/Integer;Ljava/lang/Integer;)Lone/rarebit/standardinference/ChatEvent$Usage;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ChatEvent$Usage;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Object;)Lone/rarebit/standardinference/ChatEvent$Usage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCompletionTokens ()Ljava/lang/Integer;
+	public final fun getPromptTokens ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/ChatMessage {
+	public static final field Companion Lone/rarebit/standardinference/ChatMessage$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lone/rarebit/standardinference/ChatMessage;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ChatMessage;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lone/rarebit/standardinference/ChatMessage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Ljava/util/List;
+	public final fun getRole ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/ChatMessage$Companion {
+	public final fun assistant (Ljava/lang/String;)Lone/rarebit/standardinference/ChatMessage;
+	public final fun system (Ljava/lang/String;)Lone/rarebit/standardinference/ChatMessage;
+	public final fun user (Ljava/lang/String;)Lone/rarebit/standardinference/ChatMessage;
+}
+
+public final class one/rarebit/standardinference/ChatOptions {
+	public fun <init> ()V
+	public fun <init> (Lone/rarebit/standardinference/DataClass;Ljava/lang/Integer;Ljava/lang/String;)V
+	public synthetic fun <init> (Lone/rarebit/standardinference/DataClass;Ljava/lang/Integer;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lone/rarebit/standardinference/DataClass;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lone/rarebit/standardinference/DataClass;Ljava/lang/Integer;Ljava/lang/String;)Lone/rarebit/standardinference/ChatOptions;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ChatOptions;Lone/rarebit/standardinference/DataClass;Ljava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Lone/rarebit/standardinference/ChatOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDataClass ()Lone/rarebit/standardinference/DataClass;
+	public final fun getIdempotencyKey ()Ljava/lang/String;
+	public final fun getMaxWaitMs ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/ChatRequest {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun component5 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;)Lone/rarebit/standardinference/ChatRequest;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ChatRequest;Ljava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lone/rarebit/standardinference/ChatRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExtra ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getMaxTokens ()Ljava/lang/Integer;
+	public final fun getMessages ()Ljava/util/List;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getTemperature ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class one/rarebit/standardinference/ContentPart {
+}
+
+public final class one/rarebit/standardinference/ContentPart$Image : one/rarebit/standardinference/ContentPart {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lone/rarebit/standardinference/ContentPart$Image;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ContentPart$Image;Ljava/lang/String;ILjava/lang/Object;)Lone/rarebit/standardinference/ContentPart$Image;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/ContentPart$Text : one/rarebit/standardinference/ContentPart {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lone/rarebit/standardinference/ContentPart$Text;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ContentPart$Text;Ljava/lang/String;ILjava/lang/Object;)Lone/rarebit/standardinference/ContentPart$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/DataClass : java/lang/Enum {
+	public static final field GENERAL Lone/rarebit/standardinference/DataClass;
+	public static final field PERSONAL Lone/rarebit/standardinference/DataClass;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWire ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lone/rarebit/standardinference/DataClass;
+	public static fun values ()[Lone/rarebit/standardinference/DataClass;
+}
+
+public final class one/rarebit/standardinference/HostedOffer {
+	public static final field Companion Lone/rarebit/standardinference/HostedOffer$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lone/rarebit/standardinference/HostedOffer;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/HostedOffer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lone/rarebit/standardinference/HostedOffer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpiresAt ()Ljava/lang/String;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/HostedOffer$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/HostedOffer$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/HostedOffer;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/HostedOffer;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/HostedOffer$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/InferenceClient : java/lang/AutoCloseable {
+	public fun <init> (Lio/ktor/client/HttpClient;Lone/rarebit/standardinference/InferenceConfig;Lone/rarebit/standardinference/RequestSigner;)V
+	public final fun cancel (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun chat (Lone/rarebit/standardinference/ChatRequest;Lone/rarebit/standardinference/ChatOptions;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun chat$default (Lone/rarebit/standardinference/InferenceClient;Lone/rarebit/standardinference/ChatRequest;Lone/rarebit/standardinference/ChatOptions;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public fun close ()V
+	public final fun job (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun jobEvents (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public final fun jobs (Ljava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun jobs$default (Lone/rarebit/standardinference/InferenceClient;Ljava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun me (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun models (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun output (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun output (Ljava/lang/String;Lone/rarebit/standardinference/JobOutput;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun retryWithHostedConsent (Lone/rarebit/standardinference/InferenceException$LocalBusy;)Lkotlinx/coroutines/flow/Flow;
+	public final fun status (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun submitJob (Lone/rarebit/standardinference/JobRequest;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun submitJob$default (Lone/rarebit/standardinference/InferenceClient;Lone/rarebit/standardinference/JobRequest;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun upload ([BLjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun upload$default (Lone/rarebit/standardinference/InferenceClient;[BLjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class one/rarebit/standardinference/InferenceConfig {
+	public fun <init> (Ljava/lang/String;ILjava/util/List;JJJLkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/util/List;JJJLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()J
+	public final fun component5 ()J
+	public final fun component6 ()J
+	public final fun component7 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Ljava/lang/String;ILjava/util/List;JJJLkotlin/jvm/functions/Function0;)Lone/rarebit/standardinference/InferenceConfig;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/InferenceConfig;Ljava/lang/String;ILjava/util/List;JJJLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lone/rarebit/standardinference/InferenceConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseUrl ()Ljava/lang/String;
+	public final fun getConnectTimeoutMs ()J
+	public final fun getMaxUncertainRetries ()I
+	public final fun getNewId ()Lkotlin/jvm/functions/Function0;
+	public final fun getRequestTimeoutMs ()J
+	public final fun getRetryBackoffMs ()Ljava/util/List;
+	public final fun getSocketTimeoutMs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/InferenceError {
+	public static final field Companion Lone/rarebit/standardinference/InferenceError$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/Boolean;Ljava/lang/Long;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/Boolean;Ljava/lang/Long;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/Boolean;
+	public final fun component5 ()Ljava/lang/Long;
+	public final fun component6 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/Boolean;Ljava/lang/Long;Lkotlinx/serialization/json/JsonObject;)Lone/rarebit/standardinference/InferenceError;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/InferenceError;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/Boolean;Ljava/lang/Long;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lone/rarebit/standardinference/InferenceError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdmitted ()Ljava/lang/Boolean;
+	public final fun getDetails ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getRetryAfterMs ()Ljava/lang/Long;
+	public final fun getRetryable ()Z
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/InferenceError$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/InferenceError$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/InferenceError;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/InferenceError;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/InferenceError$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class one/rarebit/standardinference/InferenceException : java/lang/Exception {
+	public static final field Companion Lone/rarebit/standardinference/InferenceException$Companion;
+	public static final field OUTCOME_UNKNOWN Ljava/lang/String;
+	public synthetic fun <init> (Ljava/lang/Integer;Lone/rarebit/standardinference/InferenceError;Ljava/lang/String;Ljava/lang/Throwable;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAdmitted ()Ljava/lang/Boolean;
+	public final fun getError ()Lone/rarebit/standardinference/InferenceError;
+	public final fun getRequestId ()Ljava/lang/String;
+	public final fun getRetryAfterMs ()Ljava/lang/Long;
+	public final fun getRetryable ()Z
+	public final fun getSafeToRetryWithNewKey ()Z
+	public final fun getStatus ()Ljava/lang/Integer;
+	public final fun getType ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/InferenceException$Companion {
+}
+
+public final class one/rarebit/standardinference/InferenceException$Conflict : one/rarebit/standardinference/InferenceException {
+	public fun <init> (ILone/rarebit/standardinference/InferenceError;Ljava/lang/String;)V
+}
+
+public final class one/rarebit/standardinference/InferenceException$Forbidden : one/rarebit/standardinference/InferenceException {
+	public fun <init> (ILone/rarebit/standardinference/InferenceError;Ljava/lang/String;)V
+}
+
+public final class one/rarebit/standardinference/InferenceException$InferenceDeferred : one/rarebit/standardinference/InferenceException {
+	public fun <init> (ILone/rarebit/standardinference/InferenceError;Ljava/lang/String;)V
+}
+
+public final class one/rarebit/standardinference/InferenceException$InvalidRequest : one/rarebit/standardinference/InferenceException {
+	public fun <init> (ILone/rarebit/standardinference/InferenceError;Ljava/lang/String;)V
+}
+
+public final class one/rarebit/standardinference/InferenceException$LocalBusy : one/rarebit/standardinference/InferenceException {
+	public final fun getHostedOffer ()Lone/rarebit/standardinference/HostedOffer;
+	public final fun getQueueEstimateMs ()Ljava/lang/Long;
+}
+
+public final class one/rarebit/standardinference/InferenceException$LocalUnavailable : one/rarebit/standardinference/InferenceException {
+	public fun <init> (ILone/rarebit/standardinference/InferenceError;Ljava/lang/String;)V
+}
+
+public final class one/rarebit/standardinference/InferenceException$NotFound : one/rarebit/standardinference/InferenceException {
+	public fun <init> (ILone/rarebit/standardinference/InferenceError;Ljava/lang/String;)V
+}
+
+public final class one/rarebit/standardinference/InferenceException$OutcomeUnknown : one/rarebit/standardinference/InferenceException {
+	public final fun getIdempotencyKey ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/InferenceException$QueueFull : one/rarebit/standardinference/InferenceException {
+	public fun <init> (ILone/rarebit/standardinference/InferenceError;Ljava/lang/String;)V
+}
+
+public final class one/rarebit/standardinference/InferenceException$TooLarge : one/rarebit/standardinference/InferenceException {
+	public fun <init> (ILone/rarebit/standardinference/InferenceError;Ljava/lang/String;)V
+}
+
+public final class one/rarebit/standardinference/InferenceException$Unauthenticated : one/rarebit/standardinference/InferenceException {
+	public fun <init> (ILone/rarebit/standardinference/InferenceError;Ljava/lang/String;)V
+}
+
+public final class one/rarebit/standardinference/InferenceException$Unexpected : one/rarebit/standardinference/InferenceException {
+	public fun <init> (ILone/rarebit/standardinference/InferenceError;Ljava/lang/String;)V
+}
+
+public final class one/rarebit/standardinference/InferenceHeaders {
+	public static final field CONTRACT Ljava/lang/String;
+	public static final field CONTRACT_VERSION Ljava/lang/String;
+	public static final field DATA_CLASS Ljava/lang/String;
+	public static final field HOSTED_CONSENT Ljava/lang/String;
+	public static final field IDEMPOTENCY_KEY Ljava/lang/String;
+	public static final field INSTANCE Lone/rarebit/standardinference/InferenceHeaders;
+	public static final field MAX_WAIT_MS Ljava/lang/String;
+	public static final field REQUEST_ID Ljava/lang/String;
+	public static final field SERVED_BY Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/Job {
+	public static final field Companion Lone/rarebit/standardinference/Job$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/util/List;Lone/rarebit/standardinference/ReplyTo;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/util/List;Lone/rarebit/standardinference/ReplyTo;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component11 ()Ljava/util/List;
+	public final fun component12 ()Lone/rarebit/standardinference/ReplyTo;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/Integer;
+	public final fun component6 ()Ljava/lang/Long;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/util/List;Lone/rarebit/standardinference/ReplyTo;)Lone/rarebit/standardinference/Job;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/Job;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/util/List;Lone/rarebit/standardinference/ReplyTo;ILjava/lang/Object;)Lone/rarebit/standardinference/Job;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCreatedAt ()Ljava/lang/String;
+	public final fun getError ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getEstimateMs ()Ljava/lang/Long;
+	public final fun getFinishedAt ()Ljava/lang/String;
+	public final fun getJobId ()Ljava/lang/String;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getOutputs ()Ljava/util/List;
+	public final fun getPosition ()Ljava/lang/Integer;
+	public final fun getReplyTo ()Lone/rarebit/standardinference/ReplyTo;
+	public final fun getStartedAt ()Ljava/lang/String;
+	public final fun getState ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isTerminal ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/Job$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/Job$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/Job;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/Job;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/Job$Companion {
+	public final fun getTERMINAL_STATES ()Ljava/util/Set;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/JobAccepted {
+	public static final field Companion Lone/rarebit/standardinference/JobAccepted$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;)Lone/rarebit/standardinference/JobAccepted;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/JobAccepted;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;ILjava/lang/Object;)Lone/rarebit/standardinference/JobAccepted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEstimateMs ()Ljava/lang/Long;
+	public final fun getJobId ()Ljava/lang/String;
+	public final fun getPosition ()Ljava/lang/Integer;
+	public final fun getState ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/JobAccepted$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/JobAccepted$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/JobAccepted;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/JobAccepted;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/JobAccepted$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class one/rarebit/standardinference/JobEvent {
+}
+
+public final class one/rarebit/standardinference/JobEvent$Position : one/rarebit/standardinference/JobEvent {
+	public fun <init> (ILjava/lang/Long;)V
+	public synthetic fun <init> (ILjava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun copy (ILjava/lang/Long;)Lone/rarebit/standardinference/JobEvent$Position;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/JobEvent$Position;ILjava/lang/Long;ILjava/lang/Object;)Lone/rarebit/standardinference/JobEvent$Position;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEstimateMs ()Ljava/lang/Long;
+	public final fun getPosition ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/JobEvent$State : one/rarebit/standardinference/JobEvent {
+	public fun <init> (Lone/rarebit/standardinference/Job;)V
+	public final fun component1 ()Lone/rarebit/standardinference/Job;
+	public final fun copy (Lone/rarebit/standardinference/Job;)Lone/rarebit/standardinference/JobEvent$State;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/JobEvent$State;Lone/rarebit/standardinference/Job;ILjava/lang/Object;)Lone/rarebit/standardinference/JobEvent$State;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getJob ()Lone/rarebit/standardinference/Job;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/JobInputs {
+	public static final field Companion Lone/rarebit/standardinference/JobInputs$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lone/rarebit/standardinference/JobInputs;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/JobInputs;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lone/rarebit/standardinference/JobInputs;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAudio ()Ljava/lang/String;
+	public final fun getFirstFrame ()Ljava/lang/String;
+	public final fun getImage ()Ljava/lang/String;
+	public final fun getLastFrame ()Ljava/lang/String;
+	public final fun getMask ()Ljava/lang/String;
+	public final fun getReferences ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/JobInputs$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/JobInputs$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/JobInputs;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/JobInputs;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/JobInputs$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/JobOutput {
+	public static final field Companion Lone/rarebit/standardinference/JobOutput$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/Long;
+	public final fun component5 ()Ljava/lang/Integer;
+	public final fun component6 ()Ljava/lang/Integer;
+	public final fun component7 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;)Lone/rarebit/standardinference/JobOutput;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/JobOutput;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;ILjava/lang/Object;)Lone/rarebit/standardinference/JobOutput;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDurationMs ()Ljava/lang/Long;
+	public final fun getHeight ()Ljava/lang/Integer;
+	public final fun getMediaType ()Ljava/lang/String;
+	public final fun getOutputId ()Ljava/lang/String;
+	public final fun getSha256 ()Ljava/lang/String;
+	public final fun getSize ()Ljava/lang/Long;
+	public final fun getWidth ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/JobOutput$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/JobOutput$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/JobOutput;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/JobOutput;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/JobOutput$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/JobRequest {
+	public static final field Companion Lone/rarebit/standardinference/JobRequest$Companion;
+	public fun <init> (Lone/rarebit/standardinference/JobType;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Lone/rarebit/standardinference/JobInputs;Ljava/lang/String;Ljava/util/List;Lone/rarebit/standardinference/ReplyTo;)V
+	public synthetic fun <init> (Lone/rarebit/standardinference/JobType;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Lone/rarebit/standardinference/JobInputs;Ljava/lang/String;Ljava/util/List;Lone/rarebit/standardinference/ReplyTo;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lone/rarebit/standardinference/JobType;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component4 ()Lone/rarebit/standardinference/JobInputs;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Lone/rarebit/standardinference/ReplyTo;
+	public final fun copy (Lone/rarebit/standardinference/JobType;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Lone/rarebit/standardinference/JobInputs;Ljava/lang/String;Ljava/util/List;Lone/rarebit/standardinference/ReplyTo;)Lone/rarebit/standardinference/JobRequest;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/JobRequest;Lone/rarebit/standardinference/JobType;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Lone/rarebit/standardinference/JobInputs;Ljava/lang/String;Ljava/util/List;Lone/rarebit/standardinference/ReplyTo;ILjava/lang/Object;)Lone/rarebit/standardinference/JobRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInputs ()Lone/rarebit/standardinference/JobInputs;
+	public final fun getLoras ()Ljava/util/List;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getParams ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getPriority ()Ljava/lang/String;
+	public final fun getReplyTo ()Lone/rarebit/standardinference/ReplyTo;
+	public final fun getType ()Lone/rarebit/standardinference/JobType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun validate ()V
+}
+
+public final synthetic class one/rarebit/standardinference/JobRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/JobRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/JobRequest;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/JobRequest;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/JobRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/JobType : java/lang/Enum {
+	public static final field AUDIO_TRANSCRIBE Lone/rarebit/standardinference/JobType;
+	public static final field Companion Lone/rarebit/standardinference/JobType$Companion;
+	public static final field IMAGE_EDIT Lone/rarebit/standardinference/JobType;
+	public static final field IMAGE_GENERATE Lone/rarebit/standardinference/JobType;
+	public static final field IMAGE_INPAINT Lone/rarebit/standardinference/JobType;
+	public static final field VIDEO_GENERATE Lone/rarebit/standardinference/JobType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWire ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lone/rarebit/standardinference/JobType;
+	public static fun values ()[Lone/rarebit/standardinference/JobType;
+}
+
+public final class one/rarebit/standardinference/JobType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/LoraRef {
+	public static final field Companion Lone/rarebit/standardinference/LoraRef$Companion;
+	public fun <init> (Ljava/lang/String;D)V
+	public synthetic fun <init> (Ljava/lang/String;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun copy (Ljava/lang/String;D)Lone/rarebit/standardinference/LoraRef;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/LoraRef;Ljava/lang/String;DILjava/lang/Object;)Lone/rarebit/standardinference/LoraRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getStrength ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/LoraRef$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/LoraRef$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/LoraRef;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/LoraRef;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/LoraRef$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/Me {
+	public static final field Companion Lone/rarebit/standardinference/Me$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/lang/Integer;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/String;)Lone/rarebit/standardinference/Me;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/Me;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Lone/rarebit/standardinference/Me;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDataClassDefault ()Ljava/lang/String;
+	public final fun getDelegate ()Ljava/lang/String;
+	public final fun getHosted ()Ljava/lang/String;
+	public final fun getLoras ()Ljava/util/List;
+	public final fun getModels ()Ljava/util/List;
+	public final fun getPerson ()Ljava/lang/String;
+	public final fun getPriority ()Ljava/lang/String;
+	public final fun getQueueCap ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/Me$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/Me$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/Me;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/Me;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/Me$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/ModelInfo {
+	public static final field Companion Lone/rarebit/standardinference/ModelInfo$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/Integer;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/util/List;)Lone/rarebit/standardinference/ModelInfo;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ModelInfo;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/util/List;ILjava/lang/Object;)Lone/rarebit/standardinference/ModelInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getMachine ()Ljava/lang/String;
+	public final fun getMaxContext ()Ljava/lang/Integer;
+	public final fun getOwnedBy ()Ljava/lang/String;
+	public final fun getWorkflows ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/ModelInfo$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/ModelInfo$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/ModelInfo;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/ModelInfo;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/ModelInfo$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/ModelStatus {
+	public static final field Companion Lone/rarebit/standardinference/ModelStatus$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun component5 ()Ljava/lang/Integer;
+	public final fun component6 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;)Lone/rarebit/standardinference/ModelStatus;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ModelStatus;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;ILjava/lang/Object;)Lone/rarebit/standardinference/ModelStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEstimateMs ()Ljava/lang/Long;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getQueueDepth ()Ljava/lang/Integer;
+	public final fun getSlotsFree ()Ljava/lang/Integer;
+	public final fun getSlotsTotal ()Ljava/lang/Integer;
+	public final fun getState ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/ModelStatus$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/ModelStatus$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/ModelStatus;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/ModelStatus;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/ModelStatus$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/NoAuth : one/rarebit/standardinference/RequestSigner {
+	public static final field INSTANCE Lone/rarebit/standardinference/NoAuth;
+	public fun onUnauthenticated (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun sign (Lone/rarebit/standardinference/SigningRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class one/rarebit/standardinference/ReplyTo {
+	public static final field Companion Lone/rarebit/standardinference/ReplyTo$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lone/rarebit/standardinference/ReplyTo;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ReplyTo;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lone/rarebit/standardinference/ReplyTo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getRef ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/ReplyTo$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/ReplyTo$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/ReplyTo;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/ReplyTo;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/ReplyTo$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class one/rarebit/standardinference/RequestSigner {
+	public fun onUnauthenticated (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun sign (Lone/rarebit/standardinference/SigningRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class one/rarebit/standardinference/RequestSigner$DefaultImpls {
+	public static fun onUnauthenticated (Lone/rarebit/standardinference/RequestSigner;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class one/rarebit/standardinference/ServedBy {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lone/rarebit/standardinference/ServedBy;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/ServedBy;Ljava/lang/String;ILjava/lang/Object;)Lone/rarebit/standardinference/ServedBy;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRaw ()Ljava/lang/String;
+	public final fun getTarget ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isHosted ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/SigningRequest {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[B)V
+	public final fun getBody ()[B
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getOrigin ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class one/rarebit/standardinference/Upload {
+	public static final field Companion Lone/rarebit/standardinference/Upload$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;)Lone/rarebit/standardinference/Upload;
+	public static synthetic fun copy$default (Lone/rarebit/standardinference/Upload;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;ILjava/lang/Object;)Lone/rarebit/standardinference/Upload;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpiresAt ()Ljava/lang/String;
+	public final fun getRef ()Ljava/lang/String;
+	public final fun getSha256 ()Ljava/lang/String;
+	public final fun getSize ()Ljava/lang/Long;
+	public final fun getUploadId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class one/rarebit/standardinference/Upload$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lone/rarebit/standardinference/Upload$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lone/rarebit/standardinference/Upload;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lone/rarebit/standardinference/Upload;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class one/rarebit/standardinference/Upload$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+

@@ -1,0 +1,19 @@
+public final class one/rarebit/standardinference/voidwhichbinds/DelegationPresenter {
+	public fun <init> (Ljava/lang/String;Lone/rarebit/voidwhichbinds/Ed25519Signer;[BLkotlin/jvm/functions/Function0;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lone/rarebit/voidwhichbinds/Ed25519Signer;[BLkotlin/jvm/functions/Function0;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class one/rarebit/standardinference/voidwhichbinds/VoidWhichBindsDelegateSigner : one/rarebit/standardinference/RequestSigner {
+	public fun <init> (Lone/rarebit/standardinference/voidwhichbinds/DelegationPresenter;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/CoroutineContext;)V
+	public synthetic fun <init> (Lone/rarebit/standardinference/voidwhichbinds/DelegationPresenter;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/CoroutineContext;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun onUnauthenticated (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun sign (Lone/rarebit/standardinference/SigningRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class one/rarebit/standardinference/voidwhichbinds/VoidWhichBindsSigner : one/rarebit/standardinference/RequestSigner {
+	public fun <init> (Lone/rarebit/voidwhichbinds/auth/DeviceCredential;Lone/rarebit/voidwhichbinds/auth/OrgRequest;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/CoroutineContext;)V
+	public synthetic fun <init> (Lone/rarebit/voidwhichbinds/auth/DeviceCredential;Lone/rarebit/voidwhichbinds/auth/OrgRequest;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/CoroutineContext;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun onUnauthenticated (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun sign (Lone/rarebit/standardinference/SigningRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
